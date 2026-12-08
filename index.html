@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Sepatu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== 1. NAVBAR ========== -->
+  <nav class="navbar">
+    <a href="#home" class="navbar-logo">SepatuKu</a>
+    <ul class="navbar-menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#produk">Produk</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <!-- Tombol untuk membuka panel keranjang -->
+    <button class="navbar-keranjang" onclick="bukaKeranjang()">
+      Keranjang (<span id="jumlah-keranjang">0</span>)
+    </button>
+  </nav>
+
+  <!-- ========== 2. HOME ========== -->
+  <section id="home" class="home">
+    <h1 class="home-judul">Sepatu nyaman untuk tiap langkahmu</h1>
+    <p class="home-teks">Pilih dari 3 merek: Langkah, Tapak, dan Jejak.</p>
+    <a href="#produk" class="tombol">Lihat produk</a>
+  </section>
+
+  <!-- ========== 3. PRODUK ========== -->
+  <section id="produk" class="produk">
+    <h2 class="produk-judul">Produk kami</h2>
+    <div class="filter">
+      <button class="filter-tombol aktif" data-merek="semua">Semua</button>
+      <button class="filter-tombol" data-merek="Langkah">Langkah</button>
+      <button class="filter-tombol" data-merek="Tapak">Tapak</button>
+      <button class="filter-tombol" data-merek="Jejak">Jejak</button>
+    </div>
+    <!-- Kartu produk dibuat oleh JS -->
+    <div id="daftar-produk" class="produk-grid"></div>
+  </section>
+
+  <!-- ========== 4. FOOTER ========== -->
+  <footer id="kontak" class="footer">
+    <p>Hubungi kami: 0812-6789-1011, Malang</p>
+    <p>&copy; 2026 SepatuKu</p>
+  </footer>
+
+  <!-- ========== 5. PANEL KERANJANG + CHECKOUT ==========
+       Awalnya tersembunyi. JS menambah class "tampil" untuk memunculkannya. -->
+  <div id="overlay" class="overlay">
+    <div class="panel">
+      <div class="panel-atas">
+        <h2>Keranjang belanja</h2>
+        <button class="panel-tutup" onclick="tutupKeranjang()">Tutup</button>
+      </div>
+
+      <!-- Daftar barang di keranjang (diisi JS) -->
+      <div id="isi-keranjang"></div>
+      <p class="panel-total">Total: <span id="total-harga">Rp0</span></p>
+
+      <!-- Form checkout. "required" = wajib diisi sebelum bisa dikirim -->
+      <form id="form-checkout" class="checkout">
+        <h3>Data pengiriman</h3>
+        <label for="nama">Nama lengkap</label>
+        <input type="text" id="nama" required>
+
+        <label for="hp">Nomor HP</label>
+        <input type="tel" id="hp" required>
+
+        <label for="alamat">Alamat</label>
+        <textarea id="alamat" rows="3" required></textarea>
+
+        <label for="bayar">Metode pembayaran</label>
+        <select id="bayar">
+          <option>Transfer bank</option>
+          <option>COD (bayar di tempat)</option>
+          <option>E-wallet</option>
+        </select>
+
+        <button type="submit" class="tombol checkout-tombol">Pesan sekarang</button>
+      </form>
+
+      <!-- Pesan sukses setelah checkout (diisi JS) -->
+      <div id="pesan-sukses" class="pesan-sukses"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
